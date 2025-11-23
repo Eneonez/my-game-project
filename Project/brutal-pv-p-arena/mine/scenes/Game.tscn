@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://lresojblyp2w"]
+
+[ext_resource type="Script" uid="uid://mryyii7dloow" path="res://scripts/GameManager.gd" id="1_gamemanager"]
+[ext_resource type="PackedScene" uid="uid://p1layer" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://1rena" path="res://scenes/Arena.tscn" id="3_arena"]
+[ext_resource type="PackedScene" uid="uid://g1ameui" path="res://scenes/GameUI.tscn" id="4_gameui"]
+
+[sub_resource type="Environment" id="Environment_1"]
+ambient_light_source = 1
+ambient_light_energy = 1.0
+ambient_light_sky_contribution = 0.0
+
+[sub_resource type="Sky" id="Sky_1"]
+
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_gamemanager")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Arena" parent="." instance=ExtResource("3_arena")]
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="Player1" parent="Players" instance=ExtResource("2_player")]
+position = Vector3(-5, 1, -5)
+player_id = 1
+is_local = true
+
+[node name="Player2" parent="Players" instance=ExtResource("2_player")]
+position = Vector3(5, 1, 5)
+player_id = 2
+is_local = false
+
+[node name="GameUI" parent="." instance=ExtResource("4_gameui")]
+
+[node name="NetworkManager" type="Node" parent="."]
+
